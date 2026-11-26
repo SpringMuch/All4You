@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <meta name="theme-color" content="#A9DDF5" />
+  <title>A Little World of Us — 365 Days, Countless Little Stories</title>
+
+  <!-- Google Fonts: Playfair Display, Be Vietnam Pro (Full Vietnamese Unicode), Dancing Script -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Dancing+Script:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body data-chapter="1">
+  <!-- Canvas 2D cho hiệu ứng hạt sáng, cánh hoa bay & pháo giấy -->
+  <canvas id="dream-canvas" aria-hidden="true"></canvas>
+
+  <!-- Các đám mây trôi, Chòm sao Nhân Mã (Sagittarius ♐) và chi tiết nổi Parallax -->
+  <div class="sky-decorations" aria-hidden="true">
+    <div class="cloud cloud-1 parallax-layer" data-speed="0.6"></div>
+    <div class="cloud cloud-2 parallax-layer" data-speed="-0.8"></div>
+    <div class="cloud cloud-3 parallax-layer" data-speed="0.4"></div>
+
+    <!-- Chòm sao Nhân Mã (Sagittarius Constellation) trang trí nền trời -->
+    <svg class="sagittarius-sky-constellation parallax-layer" data-speed="0.35" viewBox="0 0 220 160">
+      <g stroke="rgba(255, 255, 255, 0.72)" stroke-width="1.4" stroke-dasharray="3 3" fill="none">
+        <line x1="35" y1="115" x2="85" y2="85" />
+        <line x1="85" y1="85" x2="145" y2="35" />
+        <line x1="115" y1="28" x2="145" y2="35" />
+        <line x1="145" y1="35" x2="138" y2="65" />
+        <line x1="65" y1="55" x2="85" y2="85" />
+        <line x1="85" y1="85" x2="112" y2="108" />
+        <line x1="65" y1="55" x2="102" y2="48" />
+      </g>
+      <g fill="#FFE5A3">
+        <circle cx="35" cy="115" r="3.2" />
+        <circle cx="85" cy="85" r="4.5" />
+        <circle cx="145" cy="35" r="4.8" />
+        <circle cx="115" cy="28" r="3" />
+        <circle cx="138" cy="65" r="3" />
+        <circle cx="65" cy="55" r="3.5" />
+        <circle cx="112" cy="108" r="3.5" />
+        <circle cx="102" cy="48" r="2.8" />
+      </g>
+      <text x="155" y="42" fill="#4A3548" opacity="0.55" font-size="13" font-weight="bold">♐ 05.12</text>
+    </svg>
+
+    <span class="floating-deco deco-1 parallax-layer" data-speed="1.1">♐</span>
+    <span class="floating-deco deco-2 parallax-layer" data-speed="-0.9">🏹</span>
+    <span class="floating-deco deco-3 parallax-layer" data-speed="0.7">🌸</span>
+    <span class="floating-deco deco-4 parallax-layer" data-speed="-0.5">✨</span>
+  </div>
+
+  <!-- TOP HUD: Nút Back, Thanh Tiến Trình Hành Trình & Nút Âm Thanh -->
+  <header class="top-hud" role="banner">
+    <button type="button" class="hud-btn is-hidden" id="btn-nav-back" aria-label="Quay lại chương trước">
+      <span>←</span> <span>Back</span>
+    </button>
+
+    <div class="hud-progress" aria-live="polite">
+      <div class="hud-progress-top">
+        <span>♐ 05.12 • SAGITTARIUS</span>
+        <span id="hud-step">1 / 6</span>
+      </div>
+      <div class="hud-bar">
+        <div class="hud-bar-fill" id="hud-bar-fill"></div>
+      </div>
+      <div class="hud-progress-sub">
+        <span id="hud-chapter-name">Chapter 01 • Tò mò</span>
+        <span id="hud-pct">17% completed</span>
+      </div>
+    </div>
+
+    <button type="button" class="hud-btn" id="btn-sound" aria-label="Bật hoặc tắt nhạc nền" aria-pressed="true">
+      <span class="sound-icon">🎵</span>
+      <span class="sound-label">Nhạc nền</span>
+    </button>
+  </header>
+
+  <!-- MAIN STAGE: 6 CHAPTERS -->
+  <main class="main-stage">
+    <!-- ====================================================================
+         CHAPTER 01 — THE BEGINNING (SAGITTARIUS 05/12 EDITION)
+         ==================================================================== -->
+    <section class="chapter-section is-active" data-chapter-id="1" aria-labelledby="ch1-title">
+      <div class="chapter-container">
+        <div class="ch1-card">
+          <!-- Chi tiết góc trang trí cung Nhân Mã 05/12 -->
+          <span class="zodiac-corner corner-tl" aria-hidden="true">♐ 05.12</span>
+          <span class="zodiac-corner corner-tr" aria-hidden="true">🏹 ✦</span>
+
+          <div class="sagittarius-medallion" aria-hidden="true">
+            <span class="medallion-star">✦</span>
+            <span class="medallion-glyph">♐</span>
+            <span class="medallion-star">✦</span>
+          </div>
+
+          <span class="chapter-badge" id="ch1-badge">05 . 12 • SAGITTARIUS ♐</span>
+          <h1 class="chapter-title" id="ch1-title">A Little World of Us</h1>
+          <p class="chapter-handwriting" id="ch1-handwriting">Dành cho ngày 05/12 và những vì sao của Nhân Mã...</p>
+
+          <div class="greeting-box">
+            <p id="ch1-line1"></p>
+            <p id="ch1-line2"></p>
+          </div>
+
+          <!-- Phong bì 3D lãng mạn tương tác (Chạm trực tiếp vào phong bì) -->
+          <div class="envelope-scene">
+            <div class="romantic-aura" aria-hidden="true">
+              <span class="aura-petal p1">♐</span>
+              <span class="aura-petal p2">🌸</span>
+              <span class="aura-petal p3">🏹</span>
+              <span class="aura-petal p4">✨</span>
+            </div>
+            <div class="dream-envelope" id="dream-envelope" role="button" tabindex="0" aria-label="Chạm để mở bức thư">
+              <div class="envelope-flap">
+                <div class="flap-lining"></div>
+              </div>
+              <div class="envelope-letter">
+                <div class="romantic-letter-inner">
+                  <span class="letter-floral-crest">🏹 ─── ♐ 05•12 ♐ ─── 🏹</span>
+                  <span class="envelope-letter-mini">A Little World of Us</span>
+                  <span class="letter-sub-whisper">Sagittarius • 365 days of stories...</span>
+                </div>
+              </div>
+              <div class="envelope-pocket">
+                <div class="pocket-lace"></div>
+              </div>
+              <div class="wax-seal">
+                <span class="seal-heart">♐</span>
+                <span id="ch1-seal-text">05•12</span>
+              </div>
+            </div>
+          </div>
+
+          <p class="envelope-hint" id="ch1-hint"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         CHAPTER 02 — REMEMBER WHEN? (SCRAPBOOK ALBUM)
+         ==================================================================== -->
+    <section class="chapter-section" data-chapter-id="2" aria-labelledby="ch2-title">
+      <div class="chapter-container">
+        <div class="chapter-header">
+          <span class="chapter-badge" id="ch2-badge">02 / LITTLE MEMORIES</span>
+          <h2 class="chapter-title" id="ch2-title">Remember When?</h2>
+          <p class="chapter-handwriting" id="ch2-handwriting"></p>
+          <p class="chapter-intro" id="ch2-intro"></p>
+        </div>
+
+        <div class="scrapbook-timeline" id="scrapbook-timeline"></div>
+
+        <div class="chapter-footer-nav">
+          <button type="button" class="btn-primary" data-goto-chapter="3">
+            TIẾP TỤC ĐẾN CHAPTER 03 →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         CHAPTER 03 — LITTLE GAMES, BIG MEMORIES (5 MINIGAMES)
+         ==================================================================== -->
+    <section class="chapter-section" data-chapter-id="3" aria-labelledby="ch3-title">
+      <div class="chapter-container">
+        <div class="chapter-header">
+          <span class="chapter-badge" id="ch3-badge">03 / INTERACTIVE PLAYGROUND</span>
+          <h2 class="chapter-title" id="ch3-title">Little Games, Big Memories</h2>
+          <p class="chapter-handwriting" id="ch3-handwriting"></p>
+          <p class="chapter-intro" id="ch3-intro"></p>
+        </div>
+
+        <div class="stars-banner">
+          <span>⭐ Ngôi sao kỷ niệm đã thu thập:</span>
+          <span id="ch3-stars-count">0 / 5</span>
+        </div>
+
+        <div class="games-cards-list" id="games-cards-list"></div>
+
+        <div class="chapter-footer-nav">
+          <button type="button" class="btn-primary" data-goto-chapter="4">
+            TIẾP TỤC ĐẾN CHAPTER 04 →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         CHAPTER 04 — THINGS ONLY WE KNOW (SECRET MYSTERY BOXES)
+         ==================================================================== -->
+    <section class="chapter-section" data-chapter-id="4" aria-labelledby="ch4-title">
+      <div class="chapter-container">
+        <div class="chapter-header">
+          <span class="chapter-badge" id="ch4-badge">04 / OUR LITTLE SECRETS</span>
+          <h2 class="chapter-title" id="ch4-title">Things Only We Know</h2>
+          <p class="chapter-handwriting" id="ch4-handwriting"></p>
+          <p class="chapter-intro" id="ch4-intro"></p>
+        </div>
+
+        <div class="stars-banner">
+          <span>🗝️ Hộp bí mật đã mở:</span>
+          <span id="ch4-unlocked-count">0 / 4</span>
+        </div>
+
+        <div class="secret-boxes-grid" id="secret-boxes-grid"></div>
+
+        <div class="chapter-footer-nav">
+          <button type="button" class="btn-primary" data-goto-chapter="5">
+            TIẾP TỤC ĐẾN CHAPTER 05 →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         CHAPTER 05 — A THOUSAND LITTLE THINGS (FLOWER GARDEN)
+         ==================================================================== -->
+    <section class="chapter-section" data-chapter-id="5" aria-labelledby="ch5-title">
+      <div class="chapter-container">
+        <div class="chapter-header">
+          <span class="chapter-badge" id="ch5-badge">05 / THINGS I APPRECIATE</span>
+          <h2 class="chapter-title" id="ch5-title">A Thousand Little Things</h2>
+          <p class="chapter-handwriting" id="ch5-handwriting"></p>
+          <p class="chapter-intro" id="ch5-intro"></p>
+        </div>
+
+        <div class="stars-banner">
+          <span>🌸 Những bông hoa đã nở:</span>
+          <span id="ch5-bloom-count">0 / 9</span>
+        </div>
+
+        <!-- Tấm ghi chú bay lên khi chạm vào hoa -->
+        <div class="garden-floating-note hidden" id="garden-floating-note" aria-live="polite">
+          <div class="gnote-category" id="gnote-category"></div>
+          <p class="gnote-text" id="gnote-text"></p>
+        </div>
+
+        <div class="garden-flowers-grid" id="garden-flowers-grid"></div>
+
+        <!-- Bông hoa lớn nở ở giữa khi mở hết 9 bông hoa -->
+        <div class="grand-flower-box" id="grand-flower-box">
+          <div class="grand-flower-icon">🌺✨</div>
+          <h3 style="font-family: var(--font-title); margin-bottom: 6px;">Khu Vườn Đã Nở Rộ!</h3>
+          <p id="grand-bloom-quote"></p>
+        </div>
+
+        <div class="chapter-footer-nav">
+          <button type="button" class="btn-primary" data-goto-chapter="6">
+            MỞ CHƯƠNG CUỐI CÙNG (CHAPTER 06) →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         CHAPTER 06 — ONE MORE CHAPTER (SUNSET FINALE)
+         ==================================================================== -->
+    <section class="chapter-section" data-chapter-id="6" aria-labelledby="ch6-title">
+      <div class="chapter-container">
+        <div class="chapter-header">
+          <span class="chapter-badge" id="ch6-badge">06 / THE NEXT STORY</span>
+          <h2 class="chapter-title" id="ch6-title">One More Chapter</h2>
+          <p class="chapter-handwriting" id="ch6-handwriting"></p>
+        </div>
+
+        <!-- Giai đoạn 1: The Sky (5 ngôi sao từ 5 minigames) -->
+        <div class="ch6-stage-block">
+          <p class="ch6-sub-heading">✦ Giai đoạn 1 • Bầu trời sao của chúng ta ✦</p>
+          <div class="constellation-row" id="ch6-constellation"></div>
+        </div>
+
+        <!-- Giai đoạn 2: The Memories (Các bức ảnh kỷ niệm trên bầu trời) -->
+        <div class="ch6-stage-block">
+          <p class="ch6-sub-heading">✦ Giai đoạn 2 • Những mảnh ký ức lấp lánh ✦</p>
+          <div class="sky-memories-strip" id="ch6-sky-memories"></div>
+        </div>
+
+        <!-- Giai đoạn 3: The Message (Lá thư chúc mừng sinh nhật) -->
+        <div class="ch6-stage-block">
+          <div class="final-letter-card" id="final-letter-card">
+            <!-- Lớp hiệu ứng vết cháy lan trên bức thư -->
+            <div class="letter-burn-mask" id="letter-burn-mask" aria-hidden="true"></div>
+            <h3 class="final-letter-title" id="ch6-letter-title"></h3>
+            <div class="final-letter-body" id="ch6-letter-body"></div>
+            <p class="final-letter-signoff" id="ch6-signoff"></p>
+            <p class="final-footer-tag" id="ch6-footer-tag"></p>
+
+            <div style="margin-top: 22px; text-align: center;">
+              <button type="button" class="btn-primary" id="btn-trigger-celebration">
+                THẮP SÁNG PHÁO GIẤY & LỜI CHÚC 🎉
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         TRANG TIẾP THEO SAU KHI NGỌN LỬA CHÁY HẾT MÀN HÌNH BỨC THƯ:
+         BẦU TRỜI ĐÊM ĐẦY SAO, CÔ GÁI TÓC DÀI QUAY LƯNG & MÁY BAY GIẤY
+         ==================================================================== -->
+    <section class="chapter-section finale-night-page" data-chapter-id="7" aria-label="Bầu trời đêm đầy sao">
+      <div class="night-sky-fullscreen" id="night-sky-backdrop">
+        <div class="night-milkyway"></div>
+        <div class="night-stars-field" id="night-stars-field"></div>
+        <div class="shooting-stars-layer" id="shooting-stars-layer"></div>
+
+        <div class="night-center-stage">
+          <p class="starry-caption" id="starry-caption">
+            Chạm vào chiếc máy bay giấy bên cạnh để gửi điều ước bay lên bầu trời đầy sao...
+          </p>
+
+          <!-- Khung cảnh chính giữa: Cô gái tóc dài quay lưng ngắm bầu trời sao & máy bay giấy bên cạnh -->
+          <div class="girl-silhouette-wrapper">
+            <svg class="girl-back-svg" viewBox="0 0 400 420" xmlns="http://www.w3.org/2000/svg" aria-label="Cô gái tóc dài ngắm bầu trời sao">
+              <defs>
+                <radialGradient id="moonGlow" cx="50%" cy="22%" r="48%">
+                  <stop offset="0%" stop-color="#FFE5A3" stop-opacity="0.58" />
+                  <stop offset="55%" stop-color="#C9B9F3" stop-opacity="0.2" />
+                  <stop offset="100%" stop-color="#0D1026" stop-opacity="0" />
+                </radialGradient>
+                <linearGradient id="dressGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#FFBFC4" />
+                  <stop offset="50%" stop-color="#C9B9F3" />
+                  <stop offset="100%" stop-color="#7B68EE" />
+                </linearGradient>
+                <linearGradient id="hairGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#1E1B32" />
+                  <stop offset="60%" stop-color="#2D264C" />
+                  <stop offset="100%" stop-color="#43386B" />
+                </linearGradient>
+                <linearGradient id="hillGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#1E2140" />
+                  <stop offset="100%" stop-color="#0B0D1D" />
+                </linearGradient>
+              </defs>
+
+              <!-- Ánh trăng và hào quang sau lưng cô gái -->
+              <circle cx="200" cy="110" r="145" fill="url(#moonGlow)" />
+              <path d="M245,48 A28,28 0 1,1 220,88 A22,22 0 1,0 245,48 Z" fill="#FFF7E9" opacity="0.92" />
+
+              <!-- Chòm sao Nhân Mã (Sagittarius Constellation ♐ - 05/12) tỏa sáng trên bầu trời đêm -->
+              <g class="sagittarius-night-constellation">
+                <g stroke="#FFE5A3" stroke-width="1.3" stroke-opacity="0.65" stroke-dasharray="3 3" fill="none">
+                  <line x1="62" y1="112" x2="104" y2="82" />
+                  <line x1="104" y1="82" x2="152" y2="42" />
+                  <line x1="128" y1="36" x2="152" y2="42" />
+                  <line x1="152" y1="42" x2="146" y2="66" />
+                  <line x1="82" y1="56" x2="104" y2="82" />
+                  <line x1="104" y1="82" x2="128" y2="106" />
+                  <line x1="82" y1="56" x2="116" y2="48" />
+                </g>
+                <g fill="#FFF7E9">
+                  <circle cx="62" cy="112" r="2.8" />
+                  <circle cx="104" cy="82" r="4" fill="#FFE5A3" />
+                  <circle cx="152" cy="42" r="4.2" fill="#FFE5A3" />
+                  <circle cx="128" cy="36" r="2.5" />
+                  <circle cx="146" cy="66" r="2.5" />
+                  <circle cx="82" cy="56" r="3" />
+                  <circle cx="128" cy="106" r="3" />
+                  <circle cx="116" cy="48" r="2.4" />
+                </g>
+                <text x="58" y="34" fill="#FFE5A3" font-family="Playfair Display, Georgia, serif" font-size="12" font-weight="bold" letter-spacing="1.5" opacity="0.9">
+                  ♐ SAGITTARIUS • 05.12
+                </text>
+              </g>
+
+              <!-- Đồi cỏ đêm đầy hoa phát sáng -->
+              <path d="M-20,365 Q110,320 215,345 T420,355 L420,425 L-20,425 Z" fill="url(#hillGrad)" />
+              <circle cx="85" cy="365" r="2.5" fill="#FFE5A3" opacity="0.8" />
+              <circle cx="135" cy="380" r="2" fill="#A9DDF5" opacity="0.7" />
+              <circle cx="285" cy="370" r="2.5" fill="#FFBFC4" opacity="0.8" />
+              <circle cx="325" cy="390" r="2" fill="#FFE5A3" opacity="0.75" />
+
+              <!-- Cô gái có mái tóc dài quay lưng ở chính giữa -->
+              <g class="girl-figure" transform="translate(185, 145)">
+                <ellipse cx="0" cy="48" rx="11" ry="16" fill="#FFE5D9" />
+                <path d="M-18,74 C-24,120 -38,168 -48,205 C-16,214 22,214 56,202 C42,162 24,118 18,74 Z" fill="url(#dressGrad)" />
+                <path d="M-6,82 C-10,130 -18,170 -24,205" stroke="#FFF7E9" stroke-width="1.2" stroke-opacity="0.45" fill="none" />
+                <path d="M8,82 C16,130 26,170 34,202" stroke="#FFF7E9" stroke-width="1.2" stroke-opacity="0.45" fill="none" />
+                <path d="M-18,76 Q0,82 18,76" stroke="#FFF7E9" stroke-width="3" fill="none" />
+                <path d="M0,78 L-12,96 M0,78 L14,98" stroke="#FFF7E9" stroke-width="2.5" stroke-linecap="round" />
+
+                <path d="M-19,62 C-28,86 -30,108 -26,124" stroke="#FFE5D9" stroke-width="6" stroke-linecap="round" fill="none" />
+                <path d="M19,62 C28,84 34,102 42,112" stroke="#FFE5D9" stroke-width="6" stroke-linecap="round" fill="none" />
+
+                <!-- Mái tóc dài suôn mềm bay nhẹ trong gió -->
+                <path class="girl-flowing-hair" d="M-24,18 C-26,-8 24,-10 24,18 C28,50 42,88 58,122 C36,126 24,114 14,128 C6,136 -6,134 -16,126 C-28,116 -34,82 -24,18 Z" fill="url(#hairGrad)" />
+                <path d="M18,28 C28,64 42,96 64,114" stroke="#594A87" stroke-width="2" fill="none" opacity="0.7" />
+                <path d="M-14,32 C-18,68 -10,102 4,126" stroke="#594A87" stroke-width="1.8" fill="none" opacity="0.6" />
+                <path d="M4,20 C10,60 22,98 38,122" stroke="#A9DDF5" stroke-width="1" fill="none" opacity="0.4" />
+
+                <!-- Hoa cài tóc nhỏ phát sáng -->
+                <circle cx="-8" cy="24" r="4.5" fill="#FFBFC4" />
+                <circle cx="-8" cy="24" r="2" fill="#FFF7E9" />
+                <circle cx="2" cy="27" r="3" fill="#FFE5A3" />
+              </g>
+            </svg>
+
+            <!-- Chiếc máy bay giấy bên cạnh cô gái -->
+            <button
+              type="button"
+              class="night-paper-plane-btn"
+              id="btn-night-paper-plane"
+              aria-label="Phóng máy bay giấy lên bầu trời sao"
+            >
+              <span class="plane-glow-ring"></span>
+              <svg class="paper-plane-svg" viewBox="0 0 64 64" width="58" height="58">
+                <polygon points="6,30 58,10 38,54 28,36" fill="#FFF7E9" stroke="#FFE5A3" stroke-width="2" stroke-linejoin="round" />
+                <polygon points="28,36 58,10 23,42" fill="#DCEEFB" />
+                <polyline points="23,42 28,52 33,42" fill="#BFDDF3" />
+              </svg>
+              <span class="plane-tap-badge">Chạm vào máy bay ✨</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Lớp phủ hiệu ứng NGỌN LỬA CHÁY TOÀN BỘ MÀN HÌNH BỨC THƯ để chuyển sang trang bầu trời đêm -->
+  <div class="screen-fire-overlay" id="screen-fire-overlay" aria-hidden="true">
+    <div class="fire-char-backdrop"></div>
+    <div class="fire-wall-container" id="fire-wall-container">
+      <div class="fire-wave wave-back"></div>
+      <div class="fire-wave wave-mid"></div>
+      <div class="fire-wave wave-front"></div>
+      <div class="fire-embers-box" id="fire-embers-box"></div>
+    </div>
+    <div class="fire-wish-banner">
+      <h2 class="happy-birthday-glow">✨ HAPPY BIRTHDAY 05/12 ♐ ✨</h2>
+      <p>Ngọn lửa Nhân Mã đang mang bức thư hóa thành ngàn vì sao...</p>
+    </div>
+  </div>
+
+  <!-- Lớp phủ hiệu ứng mờ dần (Fade-out) khi máy bay bay lên trời để quay về trang đầu -->
+  <div class="finale-fade-overlay" id="finale-fade-overlay" aria-hidden="true">
+    <div class="fade-overlay-message">
+      <span>♐ 05.12 • A Little World of Us ✦</span>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       MODAL 1: PHOTO LIGHTBOX (CHAPTER 02)
+       ====================================================================== -->
+  <div class="dream-modal" id="photo-modal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" id="photo-modal-backdrop"></div>
+    <div class="modal-dialog">
+      <button type="button" class="modal-close-btn" id="btn-close-photo" aria-label="Đóng ảnh">✕</button>
+      <span class="chapter-badge" id="lightbox-milestone"></span>
+      <div class="lightbox-img-box" style="margin-top: 10px;">
+        <img id="lightbox-img" src="" alt="" />
+      </div>
+      <p class="polaroid-date" id="lightbox-date"></p>
+      <h3 class="polaroid-title" id="lightbox-title" style="font-size: 1.35rem;"></h3>
+      <blockquote class="lightbox-quote" id="lightbox-caption"></blockquote>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       MODAL 2: MINIGAME STAGE (CHAPTER 03)
+       ====================================================================== -->
+  <div class="dream-modal" id="game-modal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" id="game-modal-backdrop"></div>
+    <div class="modal-dialog">
+      <button type="button" class="modal-close-btn" id="btn-close-game" aria-label="Đóng trò chơi">✕</button>
+      <h3 class="polaroid-title" id="game-modal-title" style="padding-right: 40px;"></h3>
+      <p class="gcard-sub" id="game-modal-sub" style="margin-bottom: 12px;"></p>
+
+      <div id="game-stage-body"></div>
+
+      <div class="game-result-box hidden" id="game-result-box">
+        <div style="font-size: 1.8rem;">🌟</div>
+        <strong>Hoàn thành xuất sắc!</strong>
+        <p class="game-result-quote" id="game-result-quote"></p>
+        <button type="button" class="btn-primary" id="btn-game-finish">
+          NHẬN NGÔI SAO ⭐ & QUAY LẠI
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       MODAL 3: SECRET BOX QUESTION (CHAPTER 04)
+       ====================================================================== -->
+  <div class="dream-modal" id="secret-modal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" id="secret-modal-backdrop"></div>
+    <div class="modal-dialog">
+      <button type="button" class="modal-close-btn" id="btn-close-secret" aria-label="Đóng hộp bí mật">✕</button>
+      <span class="chapter-badge">OUR LITTLE SECRET</span>
+      <h3 class="polaroid-title" id="secret-modal-title" style="margin: 8px 0;"></h3>
+      <p id="secret-modal-question" style="color: var(--ink-soft); font-size: 0.94rem;"></p>
+
+      <div class="secret-options-wrap" id="secret-options-wrap"></div>
+
+      <p style="font-size: 0.78rem; color: var(--ink-muted); margin-bottom: 6px;">
+        Hoặc tự nhập câu trả lời của bạn:
+      </p>
+      <div class="secret-custom-row">
+        <input
+          type="text"
+          id="secret-custom-input"
+          class="secret-input"
+          placeholder="Nhập câu trả lời..."
+        />
+        <button type="button" class="btn-primary" id="btn-secret-submit" style="padding: 0 18px;">
+          Mở
+        </button>
+      </div>
+
+      <button
+        type="button"
+        id="btn-secret-hint"
+        style="background: none; border: none; color: var(--accent-coral); font-size: 0.82rem; font-weight: 700; cursor: pointer; padding: 6px 0;"
+      >
+        💡 Xem gợi ý nhỏ
+      </button>
+      <p id="secret-hint-text" class="hidden" style="font-size: 0.84rem; color: var(--ink-soft); background: #FFF9EB; padding: 10px; border-radius: 10px; margin-top: 6px;"></p>
+
+      <div id="secret-unlocked-view" class="game-result-box hidden">
+        <div style="font-size: 1.8rem;">🔓✨</div>
+        <strong>Hộp bí mật đã mở!</strong>
+        <p class="game-result-quote" id="secret-unlocked-note"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- GSAP Core Library -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <!-- Application Scripts -->
+  <script src="js/data.js" defer></script>
+  <script src="js/audio.js" defer></script>
+  <script src="js/particles.js" defer></script>
+  <script src="js/games.js" defer></script>
+  <script src="js/app.js" defer></script>
+</body>
+</html>

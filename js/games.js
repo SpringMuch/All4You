@@ -39,7 +39,6 @@ class MinigamesController {
 
     if (gameId === "game1") this.renderGame1(data.game1Data, gameMeta);
     else if (gameId === "game2") this.renderGame2(data.game2Data, gameMeta);
-    else if (gameId === "game3") this.renderGame3(data.game3Data, gameMeta);
     else if (gameId === "game4") this.renderGame4(data.game4Data, gameMeta);
     else if (gameId === "game5") this.renderGame5(data.game5Data, gameMeta);
   }
@@ -63,7 +62,7 @@ class MinigamesController {
     this.resultBox.classList.remove("hidden");
 
     if (isFinalGame) {
-      this.btnNextAfterGame.textContent = "ĐẾN CHAPTER 04 →";
+      this.btnNextAfterGame.textContent = "ĐẾN CHƯƠNG 04 →";
       this.btnNextAfterGame.onclick = () => {
         this.closeModal();
         this.app.goToChapter(4);
@@ -213,7 +212,11 @@ class MinigamesController {
             <span class="card-back-star">✦</span>
           </div>
           <div class="memory-card-back">
-            <span class="card-icon">${cardData.icon}</span>
+            ${
+              cardData.svg
+                ? `<span class="card-icon-svg">${cardData.svg}</span>`
+                : `<span class="card-icon">${cardData.icon}</span>`
+            }
             <span class="card-label">${cardData.label}</span>
           </div>
         </div>

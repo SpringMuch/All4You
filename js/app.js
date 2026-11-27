@@ -52,7 +52,6 @@ class LittleWorldApp {
     this.renderChapter1();
     this.renderChapter2();
     this.renderChapter3();
-    this.renderChapter4();
     this.renderChapter5();
     this.renderChapter6();
 
@@ -68,15 +67,7 @@ class LittleWorldApp {
     };
     window.addEventListener("pointerdown", unlockAudio, { passive: true });
 
-    // Nút bật/tắt âm thanh
-    const btnSound = document.getElementById("btn-sound");
-    if (btnSound) {
-      btnSound.addEventListener("click", () => {
-        window.soundManager.toggleMute();
-      });
-    }
-
-    // Nút Back ở góc trên
+    // Nút Quay lại ở góc trên
     const btnBack = document.getElementById("btn-nav-back");
     if (btnBack) {
       btnBack.addEventListener("click", () => {
@@ -86,7 +77,7 @@ class LittleWorldApp {
       });
     }
 
-    // Các nút chuyển chương tiếp theo (.btn-next-chapter)
+    // Các nút chuyển chương tiếp theo
     document.querySelectorAll("[data-goto-chapter]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const target = parseInt(btn.getAttribute("data-goto-chapter"), 10);
@@ -97,14 +88,14 @@ class LittleWorldApp {
     });
 
     // Đóng các Modal
+    document.getElementById("btn-close-lock")?.addEventListener("click", () => this.closeDialLockModal());
+    document.getElementById("lock-modal-backdrop")?.addEventListener("click", () => this.closeDialLockModal());
+
     document.getElementById("btn-close-photo")?.addEventListener("click", () => this.closePhotoModal());
     document.getElementById("photo-modal-backdrop")?.addEventListener("click", () => this.closePhotoModal());
 
     document.getElementById("btn-close-game")?.addEventListener("click", () => this.gamesController.closeModal());
     document.getElementById("game-modal-backdrop")?.addEventListener("click", () => this.gamesController.closeModal());
-
-    document.getElementById("btn-close-secret")?.addEventListener("click", () => this.closeSecretModal());
-    document.getElementById("secret-modal-backdrop")?.addEventListener("click", () => this.closeSecretModal());
 
     // Hiệu ứng Parallax nhẹ cho mây và vật thể nổi khi di chuyển chuột hoặc cuộn
     window.addEventListener("mousemove", (e) => {
@@ -122,8 +113,8 @@ class LittleWorldApp {
   // ==========================================================================
   updateHUD() {
     const rawCh = this.state.currentChapter;
-    const ch = Math.min(6, rawCh);
-    const total = 6;
+    const ch = Math.min(5, rawCh);
+    const total = 5;
     const pct = Math.round((ch / total) * 100);
     const chMeta = window.WORLD_DATA.chapters.find((c) => c.id === ch) || window.WORLD_DATA.chapters[0];
 
@@ -134,27 +125,27 @@ class LittleWorldApp {
     const btnBack = document.getElementById("btn-nav-back");
 
     if (stepEl) stepEl.textContent = `${ch} / ${total}`;
-    if (nameEl) nameEl.textContent = `Chapter 0${ch} • ${chMeta.emotion}`;
-    if (pctEl) pctEl.textContent = `${pct}% completed`;
+    if (nameEl) nameEl.textContent = `Chương 0${ch} • ${chMeta.name}`;
+    if (pctEl) pctEl.textContent = `${pct}% hoàn thành`;
     if (barFill) barFill.style.width = `${pct}%`;
 
     if (btnBack) {
-      btnBack.classList.toggle("is-hidden", rawCh <= 1 || rawCh === 7);
+      btnBack.classList.toggle("is-hidden", rawCh <= 1 || rawCh === 6);
     }
 
-    // Đổi màu nền bầu trời theo chương (Đặc biệt Chương 6 là Hoàng hôn, Chương 7 là Đêm đầy sao)
+    // Đổi màu nền bầu trời theo chương (Chương 5 là Hoàng hôn, Chương 6 là Đêm đầy sao)
     document.body.setAttribute("data-chapter", String(rawCh));
   }
 
   goToChapter(chapterNum, animate = true) {
-    const target = Math.max(1, Math.min(7, chapterNum));
-    this.state.currentChapter = target <= 6 ? target : 6;
+    const target = Math.max(1, Math.min(6, chapterNum));
+    this.state.currentChapter = target <= 5 ? target : 5;
     if (this.state.currentChapter > this.state.maxChapterReached) {
       this.state.maxChapterReached = this.state.currentChapter;
     }
     this.saveState();
     document.body.setAttribute("data-chapter", String(target));
-    window.soundManager.setChapterMood(Math.min(6, target));
+    window.soundManager.setChapterMood(Math.min(5, target));
     if (animate) {
       window.soundManager.play("paper");
     }
@@ -179,13 +170,13 @@ class LittleWorldApp {
 
     window.scrollTo({ top: 0, behavior: animate ? "smooth" : "auto" });
 
-    if (target === 6) {
+    if (target === 5) {
       this.refreshChapter6StarsAndMemories();
     }
   }
 
   // ==========================================================================
-  // CHAPTER 01 — THE BEGINNING (PHONG BÌ 3D LÃNG MẠN)
+  // CHƯƠNG 01 — KHỞI ĐẦU (PHONG BÌ 3D + Ổ KHÓA XOAY 4 SỐ 0512)
   // ==========================================================================
   renderChapter1() {
     const d = window.WORLD_DATA.chapter1;
@@ -198,40 +189,122 @@ class LittleWorldApp {
     document.getElementById("ch1-hint").textContent = d.envelopeHint;
 
     const envelope = document.getElementById("dream-envelope");
+    const envelopePocket = document.getElementById("envelope-pocket") || envelope;
 
-    const triggerOpenWorld = () => {
+    this.dialDigits = [0, 0, 0, 0];
+
+    const triggerOpenLock = (e) => {
+      if (e) e.stopPropagation();
       if (envelope.classList.contains("is-opening")) return;
-      envelope.classList.add("is-opening");
-      this.state.envelopeOpened = true;
-      this.saveState();
-
-      window.soundManager.play("paper");
-      setTimeout(() => {
-        window.soundManager.play("sparkle");
-        if (window.particleSystem) {
-          const rect = envelope.getBoundingClientRect();
-          window.particleSystem.burst(
-            rect.left + rect.width / 2,
-            rect.top + rect.height / 2,
-            42,
-            "sparkle"
-          );
-        }
-      }, 320);
-
-      setTimeout(() => {
-        envelope.classList.remove("is-opening");
-        this.goToChapter(2);
-      }, 1400);
+      this.openDialLockModal();
     };
 
-    envelope.addEventListener("click", triggerOpenWorld);
+    envelopePocket.addEventListener("click", triggerOpenLock);
+    envelope.addEventListener("click", triggerOpenLock);
     envelope.addEventListener("keydown", (e) => {
       if (e.key === "Enter" || e.key === " ") {
         e.preventDefault();
-        triggerOpenWorld();
+        triggerOpenLock();
       }
     });
+  }
+
+  openDialLockModal() {
+    window.soundManager.play("paper");
+    const modal = document.getElementById("lock-modal");
+    const row = document.getElementById("dial-wheels-row");
+    const feedback = document.getElementById("lock-feedback");
+    const frame = document.getElementById("dial-lock-frame");
+
+    feedback.textContent = "Chạm mũi tên lên/xuống để xoay từng số";
+    feedback.className = "lock-feedback";
+
+    const renderWheels = () => {
+      row.innerHTML = "";
+      this.dialDigits.forEach((val, idx) => {
+        const wheel = document.createElement("div");
+        wheel.className = "dial-wheel";
+        wheel.innerHTML = `
+          <button type="button" class="dial-btn" data-dir="1" aria-label="Tăng số thứ ${idx + 1}">▲</button>
+          <div class="dial-window"><span class="dial-digit">${val}</span></div>
+          <button type="button" class="dial-btn" data-dir="-1" aria-label="Giảm số thứ ${idx + 1}">▼</button>
+        `;
+
+        wheel.querySelectorAll(".dial-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            window.soundManager.play("click");
+            const dir = parseInt(btn.dataset.dir, 10);
+            this.dialDigits[idx] = (this.dialDigits[idx] + dir + 10) % 10;
+            wheel.querySelector(".dial-digit").textContent = String(this.dialDigits[idx]);
+            feedback.textContent = `Mã hiện tại: ${this.dialDigits.join("")}`;
+            feedback.className = "lock-feedback";
+          });
+        });
+
+        row.appendChild(wheel);
+      });
+    };
+
+    renderWheels();
+
+    document.getElementById("btn-unlock-envelope").onclick = () => {
+      const code = this.dialDigits.join("");
+      if (code === "0512") {
+        window.soundManager.play("sparkle");
+        feedback.textContent = "Chính xác! Đang mở khóa bức thư Nhân Mã... ♐";
+        feedback.className = "lock-feedback is-success";
+        setTimeout(() => {
+          this.closeDialLockModal();
+          this.animateEnvelopeAndEnterChapter2();
+        }, 550);
+      } else {
+        window.soundManager.play("pop");
+        frame.classList.remove("is-shake");
+        void frame.offsetWidth;
+        frame.classList.add("is-shake");
+        feedback.textContent = "Mật mã chưa đúng, hãy thử lại nhé!";
+        feedback.className = "lock-feedback is-error";
+      }
+    };
+
+    modal.classList.add("is-open");
+    modal.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+  }
+
+  closeDialLockModal() {
+    window.soundManager.play("click");
+    const modal = document.getElementById("lock-modal");
+    modal.classList.remove("is-open");
+    modal.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+  }
+
+  animateEnvelopeAndEnterChapter2() {
+    const envelope = document.getElementById("dream-envelope");
+    if (!envelope || envelope.classList.contains("is-opening")) return;
+    envelope.classList.add("is-opening");
+    this.state.envelopeOpened = true;
+    this.saveState();
+
+    window.soundManager.play("paper");
+    setTimeout(() => {
+      window.soundManager.play("sparkle");
+      if (window.particleSystem) {
+        const rect = envelope.getBoundingClientRect();
+        window.particleSystem.burst(
+          rect.left + rect.width / 2,
+          rect.top + rect.height / 2,
+          42,
+          "sparkle"
+        );
+      }
+    }, 320);
+
+    setTimeout(() => {
+      envelope.classList.remove("is-opening");
+      this.goToChapter(2);
+    }, 1400);
   }
 
   // ==========================================================================
@@ -350,14 +423,14 @@ class LittleWorldApp {
           <div class="gcard-top-row">
             <span class="gcard-num">${g.number}</span>
             <span class="gcard-status ${isDone ? "status-done" : "status-open"}">
-              ${isDone ? "✓ Completed" : "Unlocked"}
+              ${isDone ? "✓ Hoàn thành" : "Đã mở"}
             </span>
           </div>
           <h3 class="gcard-title">${g.title}</h3>
           <p class="gcard-sub">${g.subtitle}</p>
           <p class="gcard-desc">${g.desc}</p>
           <button type="button" class="btn-play-game">
-            ${isDone ? "CHƠI LẠI ↻" : "PLAY GAME →"}
+            ${isDone ? "CHƠI LẠI ↻" : "CHƠI NGAY →"}
           </button>
         </div>
       `;
@@ -379,147 +452,7 @@ class LittleWorldApp {
   }
 
   // ==========================================================================
-  // CHAPTER 04 — THINGS ONLY WE KNOW (HỘP BÍ MẬT)
-  // ==========================================================================
-  renderChapter4() {
-    const d = window.WORLD_DATA.chapter4;
-    document.getElementById("ch4-badge").textContent = d.badge;
-    document.getElementById("ch4-title").textContent = d.title;
-    document.getElementById("ch4-handwriting").textContent = d.handwriting;
-    document.getElementById("ch4-intro").textContent = d.intro;
-
-    this.updateSecretBoxesUI();
-  }
-
-  updateSecretBoxesUI() {
-    const d = window.WORLD_DATA.chapter4;
-    const grid = document.getElementById("secret-boxes-grid");
-    if (!grid) return;
-    grid.innerHTML = "";
-
-    const unlocked = new Set(this.state.unlockedBoxes);
-    const countEl = document.getElementById("ch4-unlocked-count");
-    if (countEl) {
-      countEl.textContent = `${unlocked.size} / ${d.boxes.length}`;
-    }
-
-    d.boxes.forEach((box) => {
-      const isOpen = unlocked.has(box.id);
-      const card = document.createElement("div");
-      card.className = `secret-box-card ${isOpen ? "is-unlocked" : "is-locked"}`;
-      card.style.setProperty("--box-color", box.color);
-
-      card.innerHTML = `
-        <div class="sbox-header">
-          <span class="sbox-icon">${isOpen ? box.secretIcon : "🔒"}</span>
-          <span class="sbox-tag">${isOpen ? "ĐÃ MỞ KHÓA" : "ĐANG KHÓA"}</span>
-        </div>
-        <h3 class="sbox-title">${box.title}</h3>
-        <p class="sbox-sub">${box.subtitle}</p>
-        ${
-          isOpen
-            ? `<div class="sbox-revealed-note">
-                <p>"${box.secretNote}"</p>
-              </div>`
-            : `<p class="sbox-prompt-preview">${box.question}</p>`
-        }
-        <button type="button" class="btn-sbox-action">
-          ${isOpen ? "XEM LẠI CÂU HỎI" : "MỞ HỘP BÍ MẬT 🗝️"}
-        </button>
-      `;
-
-      card.querySelector(".btn-sbox-action").addEventListener("click", () => {
-        this.openSecretModal(box);
-      });
-
-      grid.appendChild(card);
-    });
-  }
-
-  openSecretModal(box) {
-    this.activeBoxId = box.id;
-    window.soundManager.play("paper");
-
-    const modal = document.getElementById("secret-modal");
-    document.getElementById("secret-modal-title").textContent = `${box.title} • ${box.subtitle}`;
-    document.getElementById("secret-modal-question").textContent = box.question;
-
-    const optionsWrap = document.getElementById("secret-options-wrap");
-    const customInput = document.getElementById("secret-custom-input");
-    const hintBox = document.getElementById("secret-hint-text");
-    const unlockedView = document.getElementById("secret-unlocked-view");
-    const unlockedNote = document.getElementById("secret-unlocked-note");
-
-    customInput.value = "";
-    hintBox.textContent = `💡 Gợi ý: ${box.hint}`;
-    hintBox.classList.add("hidden");
-    unlockedView.classList.add("hidden");
-
-    optionsWrap.innerHTML = "";
-    box.options.forEach((optText) => {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "secret-option-btn";
-      btn.textContent = optText;
-      btn.addEventListener("click", () => {
-        this.unlockSecretBox(box);
-      });
-      optionsWrap.appendChild(btn);
-    });
-
-    document.getElementById("btn-secret-hint").onclick = () => {
-      window.soundManager.play("click");
-      hintBox.classList.toggle("hidden");
-    };
-
-    document.getElementById("btn-secret-submit").onclick = () => {
-      const val = customInput.value.trim();
-      if (!val) {
-        hintBox.classList.remove("hidden");
-        return;
-      }
-      this.unlockSecretBox(box);
-    };
-
-    if (this.state.unlockedBoxes.includes(box.id)) {
-      unlockedNote.textContent = `"${box.secretNote}"`;
-      unlockedView.classList.remove("hidden");
-    }
-
-    modal.classList.add("is-open");
-    modal.setAttribute("aria-hidden", "false");
-    document.body.style.overflow = "hidden";
-  }
-
-  unlockSecretBox(box) {
-    window.soundManager.play("sparkle");
-    if (window.particleSystem) {
-      window.particleSystem.burst(window.innerWidth / 2, window.innerHeight / 2, 26, "sparkle");
-    }
-
-    if (!this.state.unlockedBoxes.includes(box.id)) {
-      this.state.unlockedBoxes.push(box.id);
-      this.saveState();
-    }
-
-    this.updateSecretBoxesUI();
-
-    const unlockedView = document.getElementById("secret-unlocked-view");
-    const unlockedNote = document.getElementById("secret-unlocked-note");
-    unlockedNote.textContent = `"${box.secretNote}"`;
-    unlockedView.classList.remove("hidden");
-  }
-
-  closeSecretModal() {
-    window.soundManager.play("click");
-    const modal = document.getElementById("secret-modal");
-    modal.classList.remove("is-open");
-    modal.setAttribute("aria-hidden", "true");
-    document.body.style.overflow = "";
-  }
-
-  // ==========================================================================
-  // CHAPTER 05 — A THOUSAND LITTLE THINGS (KHU VƯỜN HOA NỞ)
+  // CHƯƠNG 04 — VƯỜN HOA TRI ÂN (NGÀN ĐIỀU NHỎ BÉ)
   // ==========================================================================
   renderChapter5() {
     const d = window.WORLD_DATA.chapter5;
@@ -596,7 +529,7 @@ class LittleWorldApp {
   }
 
   // ==========================================================================
-  // CHAPTER 06 — CHÁY TOÀN BỘ MÀN HÌNH BỨC THƯ -> CHUYỂN TRANG CÔ GÁI & MÁY BAY GIẤY
+  // CHƯƠNG 06 — HIỆU ỨNG CHÁY TRONG .final-letter-card -> CHUYỂN TRANG ĐÊM SAO
   // ==========================================================================
   renderChapter6() {
     const d = window.WORLD_DATA.chapter6;
@@ -613,8 +546,7 @@ class LittleWorldApp {
 
     const btnCelebrate = document.getElementById("btn-trigger-celebration");
     const finalLetterCard = document.getElementById("final-letter-card");
-    const fireOverlay = document.getElementById("screen-fire-overlay");
-    const fireEmbersBox = document.getElementById("fire-embers-box");
+    const cardEmbersBox = document.getElementById("card-embers-box");
 
     const nightStarsField = document.getElementById("night-stars-field");
     const shootingStarsLayer = document.getElementById("shooting-stars-layer");
@@ -638,14 +570,15 @@ class LittleWorldApp {
     }
 
     // Khi ấn nút "Thắp sáng pháo giấy & lời chúc":
-    // 1. Nổ pháo giấy + Bức thư và toàn màn hình bốc cháy rực rỡ
-    // 2. Ngọn lửa cháy hết toàn màn hình và chuyển sang trang tiếp theo (Cô gái tóc dài & Máy bay giấy)
+    // Hiệu ứng pháo giấy & ngọn lửa cháy chạy trực tiếp bên trong .final-letter-card
+    // Sau khi cháy hết bức thư trong card -> chuyển sang trang tiếp theo (Cô gái & Máy bay giấy)
     btnCelebrate.addEventListener("click", () => {
       if (finalLetterCard.classList.contains("is-burning-letter")) return;
 
       window.soundManager.play("celebration");
       if (window.particleSystem) {
-        window.particleSystem.confettiShower();
+        const rect = finalLetterCard.getBoundingClientRect();
+        window.particleSystem.burst(rect.left + rect.width / 2, rect.top + rect.height / 2, 36, "confetti");
       }
 
       // Reset trạng thái trang đêm sao
@@ -654,41 +587,36 @@ class LittleWorldApp {
       starryCaption.textContent =
         "Chạm vào chiếc máy bay giấy bên cạnh để gửi điều ước bay lên bầu trời đầy sao...";
 
-      // Bắt đầu hiệu ứng cháy bức thư & cháy lan toàn màn hình
+      // Chạy hiệu ứng ngọn lửa cháy bên trong .final-letter-card
       finalLetterCard.classList.add("is-burning-letter");
+      cardEmbersBox.innerHTML = "";
       window.soundManager.play("paper");
 
-      setTimeout(() => {
-        fireOverlay.classList.add("is-active", "is-burning");
-        fireEmbersBox.innerHTML = "";
+      // Tạo tàn lửa bay lên ngay trong khung .final-letter-card
+      for (let i = 0; i < 32; i++) {
+        setTimeout(() => {
+          const ember = document.createElement("span");
+          ember.className = "fire-ember-spark";
+          const sz = Math.random() * 6 + 3.5;
+          ember.style.width = `${sz}px`;
+          ember.style.height = `${sz}px`;
+          ember.style.left = `${Math.random() * 92 + 4}%`;
+          ember.style.bottom = `${Math.random() * 35}%`;
+          ember.style.setProperty("--drift-x", `${(Math.random() - 0.5) * 90}px`);
+          cardEmbersBox.appendChild(ember);
+        }, i * 55);
+      }
 
-        // Tạo hàng loạt tàn lửa ấm áp bay lên khắp màn hình
-        for (let i = 0; i < 45; i++) {
-          setTimeout(() => {
-            const ember = document.createElement("span");
-            ember.className = "fire-ember-spark";
-            const sz = Math.random() * 7 + 4;
-            ember.style.width = `${sz}px`;
-            ember.style.height = `${sz}px`;
-            ember.style.left = `${Math.random() * 96 + 2}%`;
-            ember.style.bottom = `${Math.random() * 45}%`;
-            ember.style.setProperty("--drift-x", `${(Math.random() - 0.5) * 120}px`);
-            fireEmbersBox.appendChild(ember);
-          }, i * 45);
-        }
-      }, 450);
-
-      // Khi ngọn lửa đã phủ kín màn hình (~1.8s): chuyển sang trang tiếp theo (Chương 7 - Bầu trời đêm)
+      // Khi ngọn lửa cháy hết bức thư trong .final-letter-card (~2.8s): chuyển sang trang tiếp theo
       setTimeout(() => {
-        this.goToChapter(7, false);
+        this.goToChapter(6, true);
         window.soundManager.play("sparkle");
-      }, 1850);
+      }, 2800);
 
-      // Khi ngọn lửa cháy hết hoàn toàn (~3.7s): tắt lớp phủ lửa, để lộ trang Cô gái & Máy bay giấy
       setTimeout(() => {
-        fireOverlay.classList.remove("is-active", "is-burning");
         finalLetterCard.classList.remove("is-burning-letter");
-      }, 3750);
+        cardEmbersBox.innerHTML = "";
+      }, 3300);
     });
 
     // Trên trang tiếp theo: Khi ấn vào chiếc máy bay giấy bên cạnh cô gái

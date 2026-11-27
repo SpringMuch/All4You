@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
   <meta name="theme-color" content="#A9DDF5" />
-  <title>A Little World of Us — 365 Days, Countless Little Stories</title>
+  <title>Thế Giới Nhỏ Của Riêng Cậu</title>
 
   <!-- Google Fonts: Playfair Display, Be Vietnam Pro (Full Vietnamese Unicode), Dancing Script -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -56,30 +56,25 @@
     <span class="floating-deco deco-4 parallax-layer" data-speed="-0.5">✨</span>
   </div>
 
-  <!-- TOP HUD: Nút Back, Thanh Tiến Trình Hành Trình & Nút Âm Thanh -->
+  <!-- ĐẦU TRANG: Nút Quay lại & Thanh Tiến Trình gọn gàng cho điện thoại (Đã bỏ nút nhạc nền) -->
   <header class="top-hud" role="banner">
     <button type="button" class="hud-btn is-hidden" id="btn-nav-back" aria-label="Quay lại chương trước">
-      <span>←</span> <span>Back</span>
+      <span>←</span> <span>Quay lại</span>
     </button>
 
     <div class="hud-progress" aria-live="polite">
       <div class="hud-progress-top">
-        <span>♐ 05.12 • SAGITTARIUS</span>
-        <span id="hud-step">1 / 6</span>
+        <span>HÀNH TRÌNH KÝ ỨC</span>
+        <span id="hud-step">1 / 5</span>
       </div>
       <div class="hud-bar">
         <div class="hud-bar-fill" id="hud-bar-fill"></div>
       </div>
       <div class="hud-progress-sub">
-        <span id="hud-chapter-name">Chapter 01 • Tò mò</span>
-        <span id="hud-pct">17% completed</span>
+        <span id="hud-chapter-name">Chương 01 • Khởi Đầu</span>
+        <span id="hud-pct">20% hoàn thành</span>
       </div>
     </div>
-
-    <button type="button" class="hud-btn" id="btn-sound" aria-label="Bật hoặc tắt nhạc nền" aria-pressed="true">
-      <span class="sound-icon">🎵</span>
-      <span class="sound-label">Nhạc nền</span>
-    </button>
   </header>
 
   <!-- MAIN STAGE: 6 CHAPTERS -->
@@ -88,7 +83,7 @@
          CHAPTER 01 — THE BEGINNING (SAGITTARIUS 05/12 EDITION)
          ==================================================================== -->
     <section class="chapter-section is-active" data-chapter-id="1" aria-labelledby="ch1-title">
-      <div class="chapter-container">
+      <div class="chapter-container"> 
         <div class="ch1-card">
           <!-- Chi tiết góc trang trí cung Nhân Mã 05/12 -->
           <span class="zodiac-corner corner-tl" aria-hidden="true">♐ 05.12</span>
@@ -96,20 +91,19 @@
 
           <div class="sagittarius-medallion" aria-hidden="true">
             <span class="medallion-star">✦</span>
-            <span class="medallion-glyph">♐</span>
+            <span class="medallion-glyph">💖</span>
             <span class="medallion-star">✦</span>
           </div>
 
-          <span class="chapter-badge" id="ch1-badge">05 . 12 • SAGITTARIUS ♐</span>
-          <h1 class="chapter-title" id="ch1-title">A Little World of Us</h1>
-          <p class="chapter-handwriting" id="ch1-handwriting">Dành cho ngày 05/12 và những vì sao của Nhân Mã...</p>
+          <span class="chapter-badge" id="ch1-badge">05 . 12 • NGÀY ĐẶC BIỆT</span>
+          <h1 class="chapter-title" id="ch1-title">Thế Giới Nhỏ Bé</h1>
+          <p class="chapter-handwriting" id="ch1-handwriting">Dành cho ngày 05/12 một ngày đặc biệt dành riêng cho cậu</p>
 
           <div class="greeting-box">
             <p id="ch1-line1"></p>
             <p id="ch1-line2"></p>
           </div>
 
-          <!-- Phong bì 3D lãng mạn tương tác (Chạm trực tiếp vào phong bì) -->
           <div class="envelope-scene">
             <div class="romantic-aura" aria-hidden="true">
               <span class="aura-petal p1">♐</span>
@@ -117,18 +111,18 @@
               <span class="aura-petal p3">🏹</span>
               <span class="aura-petal p4">✨</span>
             </div>
-            <div class="dream-envelope" id="dream-envelope" role="button" tabindex="0" aria-label="Chạm để mở bức thư">
+            <div class="dream-envelope" id="dream-envelope" role="button" tabindex="0" aria-label="Chạm để mở ổ khóa bức thư">
               <div class="envelope-flap">
                 <div class="flap-lining"></div>
               </div>
               <div class="envelope-letter">
                 <div class="romantic-letter-inner">
                   <span class="letter-floral-crest">🏹 ─── ♐ 05•12 ♐ ─── 🏹</span>
-                  <span class="envelope-letter-mini">A Little World of Us</span>
-                  <span class="letter-sub-whisper">Sagittarius • 365 days of stories...</span>
+                  <span class="envelope-letter-mini">Thế Giới Nhỏ Của Riêng Cậu</span>
+                  <span class="letter-sub-whisper">Gửi cậu • 365 ngày đầy ắp câu chuyện...</span>
                 </div>
               </div>
-              <div class="envelope-pocket">
+              <div class="envelope-pocket" id="envelope-pocket">
                 <div class="pocket-lace"></div>
               </div>
               <div class="wax-seal">
@@ -144,13 +138,13 @@
     </section>
 
     <!-- ====================================================================
-         CHAPTER 02 — REMEMBER WHEN? (SCRAPBOOK ALBUM)
+         CHƯƠNG 02 — BẠN CÒN NHỚ CHỨ? (ALBUM KỶ NIỆM)
          ==================================================================== -->
     <section class="chapter-section" data-chapter-id="2" aria-labelledby="ch2-title">
       <div class="chapter-container">
         <div class="chapter-header">
-          <span class="chapter-badge" id="ch2-badge">02 / LITTLE MEMORIES</span>
-          <h2 class="chapter-title" id="ch2-title">Remember When?</h2>
+          <span class="chapter-badge" id="ch2-badge">CHƯƠNG 02 • NHỮNG KỶ NIỆM NHỎ</span>
+          <h2 class="chapter-title" id="ch2-title">Bạn Còn Nhớ Chứ?</h2>
           <p class="chapter-handwriting" id="ch2-handwriting"></p>
           <p class="chapter-intro" id="ch2-intro"></p>
         </div>
@@ -159,74 +153,47 @@
 
         <div class="chapter-footer-nav">
           <button type="button" class="btn-primary" data-goto-chapter="3">
-            TIẾP TỤC ĐẾN CHAPTER 03 →
+            TIẾP TỤC ĐẾN CHƯƠNG 03 →
           </button>
         </div>
       </div>
     </section>
 
     <!-- ====================================================================
-         CHAPTER 03 — LITTLE GAMES, BIG MEMORIES (5 MINIGAMES)
+         CHƯƠNG 03 — TRÒ CHƠI NHỎ, KỶ NIỆM LỚN (5 TRÒ CHƠI)
          ==================================================================== -->
     <section class="chapter-section" data-chapter-id="3" aria-labelledby="ch3-title">
       <div class="chapter-container">
         <div class="chapter-header">
-          <span class="chapter-badge" id="ch3-badge">03 / INTERACTIVE PLAYGROUND</span>
-          <h2 class="chapter-title" id="ch3-title">Little Games, Big Memories</h2>
+          <span class="chapter-badge" id="ch3-badge">CHƯƠNG 03 • GÓC TRÒ CHƠI</span>
+          <h2 class="chapter-title" id="ch3-title">Trò Chơi Nhỏ, Kỷ Niệm Lớn</h2>
           <p class="chapter-handwriting" id="ch3-handwriting"></p>
           <p class="chapter-intro" id="ch3-intro"></p>
         </div>
 
         <div class="stars-banner">
           <span>⭐ Ngôi sao kỷ niệm đã thu thập:</span>
-          <span id="ch3-stars-count">0 / 5</span>
+          <span id="ch3-stars-count">0 / 4</span>
         </div>
 
         <div class="games-cards-list" id="games-cards-list"></div>
 
         <div class="chapter-footer-nav">
           <button type="button" class="btn-primary" data-goto-chapter="4">
-            TIẾP TỤC ĐẾN CHAPTER 04 →
+            TIẾP TỤC ĐẾN CHƯƠNG 04 →
           </button>
         </div>
       </div>
     </section>
 
     <!-- ====================================================================
-         CHAPTER 04 — THINGS ONLY WE KNOW (SECRET MYSTERY BOXES)
+         CHƯƠNG 04 — VƯỜN HOA TRI ÂN (NGÀN ĐIỀU NHỎ BÉ)
          ==================================================================== -->
-    <section class="chapter-section" data-chapter-id="4" aria-labelledby="ch4-title">
+    <section class="chapter-section" data-chapter-id="4" aria-labelledby="ch5-title">
       <div class="chapter-container">
         <div class="chapter-header">
-          <span class="chapter-badge" id="ch4-badge">04 / OUR LITTLE SECRETS</span>
-          <h2 class="chapter-title" id="ch4-title">Things Only We Know</h2>
-          <p class="chapter-handwriting" id="ch4-handwriting"></p>
-          <p class="chapter-intro" id="ch4-intro"></p>
-        </div>
-
-        <div class="stars-banner">
-          <span>🗝️ Hộp bí mật đã mở:</span>
-          <span id="ch4-unlocked-count">0 / 4</span>
-        </div>
-
-        <div class="secret-boxes-grid" id="secret-boxes-grid"></div>
-
-        <div class="chapter-footer-nav">
-          <button type="button" class="btn-primary" data-goto-chapter="5">
-            TIẾP TỤC ĐẾN CHAPTER 05 →
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- ====================================================================
-         CHAPTER 05 — A THOUSAND LITTLE THINGS (FLOWER GARDEN)
-         ==================================================================== -->
-    <section class="chapter-section" data-chapter-id="5" aria-labelledby="ch5-title">
-      <div class="chapter-container">
-        <div class="chapter-header">
-          <span class="chapter-badge" id="ch5-badge">05 / THINGS I APPRECIATE</span>
-          <h2 class="chapter-title" id="ch5-title">A Thousand Little Things</h2>
+          <span class="chapter-badge" id="ch5-badge">CHƯƠNG 04 • VƯỜN HOA TRI ÂN</span>
+          <h2 class="chapter-title" id="ch5-title">Ngàn Điều Nhỏ Bé</h2>
           <p class="chapter-handwriting" id="ch5-handwriting"></p>
           <p class="chapter-intro" id="ch5-intro"></p>
         </div>
@@ -252,41 +219,51 @@
         </div>
 
         <div class="chapter-footer-nav">
-          <button type="button" class="btn-primary" data-goto-chapter="6">
-            MỞ CHƯƠNG CUỐI CÙNG (CHAPTER 06) →
+          <button type="button" class="btn-primary" data-goto-chapter="5">
+            MỞ CHƯƠNG CUỐI CÙNG (CHƯƠNG 05) →
           </button>
         </div>
       </div>
     </section>
 
     <!-- ====================================================================
-         CHAPTER 06 — ONE MORE CHAPTER (SUNSET FINALE)
+         CHƯƠNG 05 — THÊM MỘT CHƯƠNG MỚI (HOÀNG HÔN & LỜI CHÚC CUỐI)
          ==================================================================== -->
-    <section class="chapter-section" data-chapter-id="6" aria-labelledby="ch6-title">
+    <section class="chapter-section" data-chapter-id="5" aria-labelledby="ch6-title">
       <div class="chapter-container">
         <div class="chapter-header">
-          <span class="chapter-badge" id="ch6-badge">06 / THE NEXT STORY</span>
-          <h2 class="chapter-title" id="ch6-title">One More Chapter</h2>
+          <span class="chapter-badge" id="ch6-badge">CHƯƠNG 06 • CÂU CHUYỆN TIẾP THEO</span>
+          <h2 class="chapter-title" id="ch6-title">Thêm Một Chương Mới</h2>
           <p class="chapter-handwriting" id="ch6-handwriting"></p>
         </div>
 
-        <!-- Giai đoạn 1: The Sky (5 ngôi sao từ 5 minigames) -->
+        <!-- Giai đoạn 1: Bầu trời sao từ 5 trò chơi -->
         <div class="ch6-stage-block">
           <p class="ch6-sub-heading">✦ Giai đoạn 1 • Bầu trời sao của chúng ta ✦</p>
           <div class="constellation-row" id="ch6-constellation"></div>
         </div>
 
-        <!-- Giai đoạn 2: The Memories (Các bức ảnh kỷ niệm trên bầu trời) -->
+        <!-- Giai đoạn 2: Những mảnh ký ức lấp lánh -->
         <div class="ch6-stage-block">
           <p class="ch6-sub-heading">✦ Giai đoạn 2 • Những mảnh ký ức lấp lánh ✦</p>
           <div class="sky-memories-strip" id="ch6-sky-memories"></div>
         </div>
 
-        <!-- Giai đoạn 3: The Message (Lá thư chúc mừng sinh nhật) -->
+        <!-- Giai đoạn 3: Lá thư chúc mừng sinh nhật (Hiệu ứng ngọn lửa chạy ngay trong .final-letter-card) -->
         <div class="ch6-stage-block">
           <div class="final-letter-card" id="final-letter-card">
-            <!-- Lớp hiệu ứng vết cháy lan trên bức thư -->
-            <div class="letter-burn-mask" id="letter-burn-mask" aria-hidden="true"></div>
+            <!-- Hiệu ứng ngọn lửa cháy ngay bên trong thẻ lá thư -->
+            <div class="card-fire-effect" id="card-fire-effect" aria-hidden="true">
+              <div class="card-fire-char"></div>
+              <div class="card-fire-wave cwave-1"></div>
+              <div class="card-fire-wave cwave-2"></div>
+              <div class="card-embers-box" id="card-embers-box"></div>
+              <div class="card-fire-wish">
+                <h3>✨ CHÚC MỪNG SINH NHẬT 05/12 ♐ ✨</h3>
+                <p>Ngọn lửa đang hóa bức thư thành ngàn vì sao...</p>
+              </div>
+            </div>
+
             <h3 class="final-letter-title" id="ch6-letter-title"></h3>
             <div class="final-letter-body" id="ch6-letter-body"></div>
             <p class="final-letter-signoff" id="ch6-signoff"></p>
@@ -306,7 +283,7 @@
          TRANG TIẾP THEO SAU KHI NGỌN LỬA CHÁY HẾT MÀN HÌNH BỨC THƯ:
          BẦU TRỜI ĐÊM ĐẦY SAO, CÔ GÁI TÓC DÀI QUAY LƯNG & MÁY BAY GIẤY
          ==================================================================== -->
-    <section class="chapter-section finale-night-page" data-chapter-id="7" aria-label="Bầu trời đêm đầy sao">
+    <section class="chapter-section finale-night-page" data-chapter-id="6" aria-label="Bầu trời đêm đầy sao">
       <div class="night-sky-fullscreen" id="night-sky-backdrop">
         <div class="night-milkyway"></div>
         <div class="night-stars-field" id="night-stars-field"></div>
@@ -368,7 +345,7 @@
                   <circle cx="116" cy="48" r="2.4" />
                 </g>
                 <text x="58" y="34" fill="#FFE5A3" font-family="Playfair Display, Georgia, serif" font-size="12" font-weight="bold" letter-spacing="1.5" opacity="0.9">
-                  ♐ SAGITTARIUS • 05.12
+                  ♐ CUNG NHÂN MÃ • 05.12
                 </text>
               </g>
 
@@ -425,25 +402,34 @@
     </section>
   </main>
 
-  <!-- Lớp phủ hiệu ứng NGỌN LỬA CHÁY TOÀN BỘ MÀN HÌNH BỨC THƯ để chuyển sang trang bầu trời đêm -->
-  <div class="screen-fire-overlay" id="screen-fire-overlay" aria-hidden="true">
-    <div class="fire-char-backdrop"></div>
-    <div class="fire-wall-container" id="fire-wall-container">
-      <div class="fire-wave wave-back"></div>
-      <div class="fire-wave wave-mid"></div>
-      <div class="fire-wave wave-front"></div>
-      <div class="fire-embers-box" id="fire-embers-box"></div>
-    </div>
-    <div class="fire-wish-banner">
-      <h2 class="happy-birthday-glow">✨ HAPPY BIRTHDAY 05/12 ♐ ✨</h2>
-      <p>Ngọn lửa Nhân Mã đang mang bức thư hóa thành ngàn vì sao...</p>
-    </div>
-  </div>
-
   <!-- Lớp phủ hiệu ứng mờ dần (Fade-out) khi máy bay bay lên trời để quay về trang đầu -->
   <div class="finale-fade-overlay" id="finale-fade-overlay" aria-hidden="true">
     <div class="fade-overlay-message">
-      <span>♐ 05.12 • A Little World of Us ✦</span>
+      <span>♐ 05.12 • Thế Giới Nhỏ Của Riêng Cậu ✦</span>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       MODAL 0: Ổ KHÓA XOAY 4 SỐ (MẬT MÃ 0512 - CHƯƠNG 01)
+       ====================================================================== -->
+  <div class="dream-modal" id="lock-modal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" id="lock-modal-backdrop"></div>
+    <div class="modal-dialog lock-dialog">
+      <button type="button" class="modal-close-btn" id="btn-close-lock" aria-label="Đóng ổ khóa">✕</button>
+      <div class="lock-icon-badge">🔐</div>
+      <h3 class="polaroid-title" style="font-size: 1.35rem; margin-bottom: 14px;">Ổ Khóa Bí Mật Nhân Mã</h3>
+
+      <div class="dial-lock-frame" id="dial-lock-frame">
+        <div class="dial-wheels-row" id="dial-wheels-row">
+          <!-- 4 bánh số sẽ được tạo bằng JS -->
+        </div>
+      </div>
+
+      <p class="lock-feedback" id="lock-feedback">Chạm mũi tên lên/xuống để xoay từng số</p>
+
+      <button type="button" class="btn-primary" id="btn-unlock-envelope" style="width: 100%; margin-top: 10px;">
+        MỞ KHÓA BỨC THƯ 🔓
+      </button>
     </div>
   </div>
 
@@ -487,52 +473,6 @@
     </div>
   </div>
 
-  <!-- ======================================================================
-       MODAL 3: SECRET BOX QUESTION (CHAPTER 04)
-       ====================================================================== -->
-  <div class="dream-modal" id="secret-modal" aria-hidden="true" role="dialog" aria-modal="true">
-    <div class="modal-backdrop" id="secret-modal-backdrop"></div>
-    <div class="modal-dialog">
-      <button type="button" class="modal-close-btn" id="btn-close-secret" aria-label="Đóng hộp bí mật">✕</button>
-      <span class="chapter-badge">OUR LITTLE SECRET</span>
-      <h3 class="polaroid-title" id="secret-modal-title" style="margin: 8px 0;"></h3>
-      <p id="secret-modal-question" style="color: var(--ink-soft); font-size: 0.94rem;"></p>
-
-      <div class="secret-options-wrap" id="secret-options-wrap"></div>
-
-      <p style="font-size: 0.78rem; color: var(--ink-muted); margin-bottom: 6px;">
-        Hoặc tự nhập câu trả lời của bạn:
-      </p>
-      <div class="secret-custom-row">
-        <input
-          type="text"
-          id="secret-custom-input"
-          class="secret-input"
-          placeholder="Nhập câu trả lời..."
-        />
-        <button type="button" class="btn-primary" id="btn-secret-submit" style="padding: 0 18px;">
-          Mở
-        </button>
-      </div>
-
-      <button
-        type="button"
-        id="btn-secret-hint"
-        style="background: none; border: none; color: var(--accent-coral); font-size: 0.82rem; font-weight: 700; cursor: pointer; padding: 6px 0;"
-      >
-        💡 Xem gợi ý nhỏ
-      </button>
-      <p id="secret-hint-text" class="hidden" style="font-size: 0.84rem; color: var(--ink-soft); background: #FFF9EB; padding: 10px; border-radius: 10px; margin-top: 6px;"></p>
-
-      <div id="secret-unlocked-view" class="game-result-box hidden">
-        <div style="font-size: 1.8rem;">🔓✨</div>
-        <strong>Hộp bí mật đã mở!</strong>
-        <p class="game-result-quote" id="secret-unlocked-note"></p>
-      </div>
-    </div>
-  </div>
-
-  <!-- GSAP Core Library -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
   <!-- Application Scripts -->
   <script src="js/data.js" defer></script>

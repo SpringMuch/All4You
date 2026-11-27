@@ -1,6 +1,4 @@
-# A Little World of Us — 365 Days, Countless Little Stories 🌸✨
-
-Website tương tác chúc mừng sinh nhật phong cách **Pastel Dreamscape**, thiết kế **Mobile-First**, gồm **6 Chương (Chapters)** và **5 Trò chơi nhỏ (Minigames)**.
+Đây là sản phẩm nhỏ để mình làm tặng cho người bạn rất quan trọng đối với mình.
 
 ---
 
@@ -8,14 +6,14 @@ Website tương tác chúc mừng sinh nhật phong cách **Pastel Dreamscape**,
 
 ```text
 All4You/
-├── index.html          # Giao diện chính gồm HUD tiến trình, 6 Chapters & 3 Modals
+├── index.html          # Giao diện chính gồm HUD tiến trình, 5 Chapters & 3 Modals
 ├── css/
 │   └── style.css       # Hệ thống thiết kế Pastel Dreamscape, 3D Flip, Responsive Mobile UX
 ├── js/
 │   ├── data.js         # NỘI DUNG CÁ NHÂN HÓA (Ảnh kỷ niệm, câu hỏi bí mật, lời chúc)
 │   ├── audio.js        # Nhạc nền Piano/Music Box & hiệu ứng âm thanh bằng Web Audio API
 │   ├── particles.js    # Hệ thống hạt sáng, cánh hoa bay & pháo giấy Confetti (Canvas 2D)
-│   ├── games.js        # Logic 5 Minigames tương tác trong Chapter 03
+│   ├── games.js        # Logic 4 Minigames tương tác trong Chapter 03
 │   └── app.js          # Điều hướng chương, lưu tiến trình LocalStorage & hiệu ứng GSAP
 └── assets/
     └── photos/         # Thư mục đặt ảnh kỷ niệm thật của bạn (tùy chọn)
@@ -35,16 +33,8 @@ Mọi nội dung văn bản, ngày tháng, ảnh kỷ niệm, câu hỏi bí m�
      ```
 2. **Thay ảnh ghép hình ở Game 01 (`The Missing Pieces`)**:
    - Trong `js/data.js`, tìm `chapter3.game1Data.puzzleImage` và đổi thành đường dẫn ảnh bạn muốn ghép.
-3. **Thay câu hỏi & lời nhắn bí mật ở Chapter 04 (`Things Only We Know`)**:
-   - Chỉnh sửa mảng `chapter4.boxes` trong `js/data.js`.
-4. **Thay lời chúc cuối ở Chapter 06 (`One More Chapter`)**:
+3. **Thay lời chúc cuối ở Chapter 06 (`One More Chapter`)**:
    - Chỉnh sửa `chapter6.letterParagraphs` trong `js/data.js`.
 
 ---
 
-## 3. Triển khai lên GitHub Pages
-
-1. Đẩy toàn bộ mã nguồn lên một repository trên GitHub.
-2. Vào **Settings** → **Pages**.
-3. Tại mục **Build and deployment**, chọn nhánh `main` (thư mục `/root`) và nhấn **Save**.
-4. Sau 1–2 phút, website của bạn sẽ sẵn sàng để gửi tặng!

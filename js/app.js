@@ -216,29 +216,94 @@ class LittleWorldApp {
     const feedback = document.getElementById("lock-feedback");
     const frame = document.getElementById("dial-lock-frame");
 
-    feedback.textContent = "Chạm mũi tên lên/xuống để xoay từng số";
+    feedback.textContent = "Vuốt lên/xuống trên từng bánh số để xoay";
     feedback.className = "lock-feedback";
+
+    const updateWheelDisplay = (wheel, idx) => {
+      const val = this.dialDigits[idx];
+      const prev = (val + 9) % 10;
+      const next = (val + 1) % 10;
+      wheel.querySelector(".dial-digit-prev").textContent = String(prev);
+      wheel.querySelector(".dial-digit-curr").textContent = String(val);
+      wheel.querySelector(".dial-digit-next").textContent = String(next);
+      wheel.setAttribute("aria-valuenow", String(val));
+    };
+
+    const stepDigit = (wheel, idx, dir) => {
+      window.soundManager.play("click");
+      this.dialDigits[idx] = (this.dialDigits[idx] + dir + 10) % 10;
+      updateWheelDisplay(wheel, idx);
+      feedback.textContent = `Mã hiện tại: ${this.dialDigits.join("")}`;
+      feedback.className = "lock-feedback";
+    };
 
     const renderWheels = () => {
       row.innerHTML = "";
       this.dialDigits.forEach((val, idx) => {
         const wheel = document.createElement("div");
         wheel.className = "dial-wheel";
+        wheel.tabIndex = 0;
+        wheel.setAttribute("role", "spinbutton");
+        wheel.setAttribute("aria-label", `Bánh số thứ ${idx + 1}`);
+        wheel.setAttribute("aria-valuemin", "0");
+        wheel.setAttribute("aria-valuemax", "9");
         wheel.innerHTML = `
-          <button type="button" class="dial-btn" data-dir="1" aria-label="Tăng số thứ ${idx + 1}">▲</button>
-          <div class="dial-window"><span class="dial-digit">${val}</span></div>
-          <button type="button" class="dial-btn" data-dir="-1" aria-label="Giảm số thứ ${idx + 1}">▼</button>
+          <div class="dial-center-band"></div>
+          <div class="dial-drum">
+            <span class="dial-digit-slot dial-digit-prev"></span>
+            <span class="dial-digit-slot dial-digit-curr"></span>
+            <span class="dial-digit-slot dial-digit-next"></span>
+          </div>
         `;
+        updateWheelDisplay(wheel, idx);
 
-        wheel.querySelectorAll(".dial-btn").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            window.soundManager.play("click");
-            const dir = parseInt(btn.dataset.dir, 10);
-            this.dialDigits[idx] = (this.dialDigits[idx] + dir + 10) % 10;
-            wheel.querySelector(".dial-digit").textContent = String(this.dialDigits[idx]);
-            feedback.textContent = `Mã hiện tại: ${this.dialDigits.join("")}`;
-            feedback.className = "lock-feedback";
-          });
+        const drum = wheel.querySelector(".dial-drum");
+        let startY = 0;
+        let dragging = false;
+        const stepPx = 28;
+
+        wheel.addEventListener("pointerdown", (e) => {
+          dragging = true;
+          startY = e.clientY;
+          wheel.classList.add("is-dragging");
+          wheel.setPointerCapture(e.pointerId);
+        });
+
+        wheel.addEventListener("pointermove", (e) => {
+          if (!dragging) return;
+          const dy = e.clientY - startY;
+          if (Math.abs(dy) >= stepPx) {
+            const steps = dy > 0 ? -1 : 1;
+            stepDigit(wheel, idx, steps);
+            startY = e.clientY;
+          }
+          const clamped = Math.max(-14, Math.min(14, e.clientY - startY));
+          drum.style.transform = `translateY(${clamped}px)`;
+        });
+
+        const endDrag = () => {
+          if (!dragging) return;
+          dragging = false;
+          wheel.classList.remove("is-dragging");
+          drum.style.transform = "translateY(0)";
+        };
+
+        wheel.addEventListener("pointerup", endDrag);
+        wheel.addEventListener("pointercancel", endDrag);
+
+        wheel.addEventListener("wheel", (e) => {
+          e.preventDefault();
+          stepDigit(wheel, idx, e.deltaY > 0 ? 1 : -1);
+        }, { passive: false });
+
+        wheel.addEventListener("keydown", (e) => {
+          if (e.key === "ArrowUp") {
+            e.preventDefault();
+            stepDigit(wheel, idx, -1);
+          } else if (e.key === "ArrowDown") {
+            e.preventDefault();
+            stepDigit(wheel, idx, 1);
+          }
         });
 
         row.appendChild(wheel);

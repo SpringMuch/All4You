@@ -58,7 +58,7 @@ window.WORLD_DATA = {
     subtitle: "05.12 • Ngày đặc biệt dành cho cậu",
     tagline: "Thế giới nhỏ dành riêng cho cô nàng mít ướt 05/12.",
     birthdayDate: "05/12",
-    zodiacName: "Cung Nhân Mã ♐",
+    zodiacName: "Cung Nhân Mã",
     recipientName: "Cậu",
     customBgMusicUrl: ""
   },
@@ -78,10 +78,10 @@ window.WORLD_DATA = {
   chapter1: {
     badge: "05 . 12 • Ngày của riêng cậu",
     title: "Thế Giới Nhỏ Của Riêng Cậu",
-    handwriting: "Dành cho ngày 05/12 một ngày đặc biệt dành riêng cho cậu",
+    handwriting: "Viết riêng cho ngày 05/12 của cậu",
     greetingLines: [
-      "Này, hôm nay là 05/12 — có một thế giới nhỏ đặc biệt được mở ra dành riêng cho cậu.",
-      "Không có gì quá to tát đâu, chỉ là một chút bất ngờ nho nhỏ, đáng yêu dành riêng cho cậu được gói ghém từ những chuyện đã qua."
+      "Hôm nay là sinh nhật cậu rồi, tớ có làm một góc nhỏ này cho cậu.",
+      "Chẳng có gì lớn lao đâu, chỉ là vài kỷ niệm tụi mình từng có với nhau, gói gọn lại ở đây."
     ],
     sealText: "05•12",
     envelopeHint: ""
@@ -226,7 +226,7 @@ window.WORLD_DATA = {
       pairs: [
         {
           id: "doraemon",
-          label: "Tượng Doraemon",
+          label: "Tượng",
           svg: `<svg viewBox="0 0 64 64" width="46" height="46" xmlns="http://www.w3.org/2000/svg">
             <rect x="20" y="52" width="24" height="6" rx="3" fill="#B0BEC5"/>
             <circle cx="32" cy="30" r="19" fill="#4FC3F7" stroke="#2B2D42" stroke-width="2"/>
@@ -248,7 +248,7 @@ window.WORLD_DATA = {
         },
         {
           id: "scarf",
-          label: "Khăn len xanh",
+          label: "Khăn len",
           svg: `<svg viewBox="0 0 64 64" width="46" height="46" xmlns="http://www.w3.org/2000/svg">
             <path d="M16,20 C16,14 48,14 48,20 L48,28 C48,32 16,32 16,28 Z" fill="#64B5F6" stroke="#2B2D42" stroke-width="2"/>
             <path d="M22,27 L22,50 L33,50 L33,27 Z" fill="#81D4FA" stroke="#2B2D42" stroke-width="2"/>
@@ -261,7 +261,7 @@ window.WORLD_DATA = {
         },
         {
           id: "knit-heart",
-          label: "Trái tim len đỏ",
+          label: "Trái tim len",
           svg: `<svg viewBox="0 0 64 64" width="46" height="46" xmlns="http://www.w3.org/2000/svg">
             <path d="M32,53 C18,43 9,33 9,22 C9,14 15,9 22,9 C27,9 30,12 32,16 C34,12 37,9 42,9 C49,9 55,14 55,22 C55,33 46,43 32,53 Z" fill="#E53935" stroke="#2B2D42" stroke-width="2"/>
             <path d="M16,20 Q23,26 28,20 M36,20 Q41,26 48,20 M19,30 Q32,39 45,30 M24,40 Q32,45 40,40" fill="none" stroke="#FFCDD2" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 2"/>
@@ -270,7 +270,7 @@ window.WORLD_DATA = {
         },
         {
           id: "shark",
-          label: "Gấu bông cá mập",
+          label: "Cá mập",
           svg: `<svg viewBox="0 0 64 64" width="46" height="46" xmlns="http://www.w3.org/2000/svg">
             <path d="M27,18 L34,8 L38,20 Z" fill="#607D8B" stroke="#2B2D42" stroke-width="1.8" stroke-linejoin="round"/>
             <path d="M10,36 C12,24 26,18 42,22 C50,24 55,29 56,34 C51,38 42,41 26,41 C18,41 12,39 10,36 Z" fill="#78909C" stroke="#2B2D42" stroke-width="2"/>
@@ -284,9 +284,9 @@ window.WORLD_DATA = {
         },
         {
           id: "icebear-tee",
-          label: "Áo gấu trắng con",
+          label: "Áo",
           svg: `<svg viewBox="0 0 64 64" width="46" height="46" xmlns="http://www.w3.org/2000/svg">
-            <path d="M20,13 L10,20 L15,28 L20,24 L20,52 L44,52 L44,24 L49,28 L54,20 L44,13 L38,16 C35,18 29,18 26,16 Z" fill="#FFF7E9" stroke="#2B2D42" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M20,13 L10,20 L15,28 L20,24 L20,52 L44,52 L44,24 L49,28 L54,20 L44,13 L38,16 C35,18 29,18 26,16 Z" fill="#000000ff" stroke="#2B2D42" stroke-width="2" stroke-linejoin="round"/>
             <!-- Gấu trắng Ice Bear dễ thương in trên áo -->
             <circle cx="27" cy="29" r="3" fill="#FFFFFF" stroke="#2B2D42" stroke-width="1.4"/>
             <circle cx="37" cy="29" r="3" fill="#FFFFFF" stroke="#2B2D42" stroke-width="1.4"/>
@@ -298,7 +298,7 @@ window.WORLD_DATA = {
         },
         {
           id: "blue-tee",
-          label: "Áo phông xanh",
+          label: "Áo phông",
           svg: `<svg viewBox="0 0 64 64" width="46" height="46" xmlns="http://www.w3.org/2000/svg">
             <path d="M20,13 L9,20 L14,29 L20,25 L20,52 L44,52 L44,25 L50,29 L55,20 L44,13 L38,16 C35,18 29,18 26,16 Z" fill="#64B5F6" stroke="#2B2D42" stroke-width="2" stroke-linejoin="round"/>
             <path d="M24,14 C28,18 36,18 40,14" fill="none" stroke="#1E88E5" stroke-width="2"/>
@@ -465,17 +465,17 @@ window.WORLD_DATA = {
   // 6. CHƯƠNG 05 — THÊM MỘT CHƯƠNG MỚI (HOÀNG HÔN & LỜI CHÚC CUỐI 05/12)
   // --------------------------------------------------------------------------
   chapter6: {
-    badge: "CHƯƠNG 05 • 05.12 • CÂU CHUYỆN TIẾP THEO ♐",
+    badge: "CHƯƠNG 05 • 05.12 • CÂU CHUYỆN TIẾP THEO",
     title: "Thêm Một Chương Mới",
-    handwriting: "05/12 — Một tuổi mới lại được bắt đầu...",
-    letterTitle: "Chúc Mừng Sinh Nhật 05/12 • Một Chương Mới Lại Mở Ra.",
+    handwriting: "05/12: Thêm một tuổi mới rồi",
+    letterTitle: "Chúc Mừng Sinh Nhật Thảo",
     letterParagraphs: [
-    "Vậy là một ngày 05/12 nữa lại tới, cô nàng mít ướt lại thêm một tuổi mới rồi đấy!",
-    "Trước mặt mọi người, cậu lúc nào cũng tỏ ra mạnh mẽ và ổn thỏa, nhưng tớ biết sâu bên trong cậu vẫn chỉ là một cô gái nhạy cảm, hơi trẻ con và đôi khi rất dễ tủi thân. Tuổi mới này, tớ mong cậu đừng gồng mình nhiều quá nữa, cậu có quyền được yếu đuối, được khóc nếu mệt, và được chiều chuộng một chút.",
-    "Thế giới ngoài kia có rộng lớn hay đôi lúc làm cậu thấy lạc lõng thế nào đi nữa, hãy nhớ rằng cậu không bao giờ phải đi một mình. Bất cứ khi nào cậu cần một người lắng nghe, một lời hỏi thăm hay đơn giản là có người ở bên cạnh để bớt cô đơn, tớ vẫn luôn ở ngay đây.",
-    "Cảm ơn cậu vì đã xuất hiện và tin tưởng chia sẻ những góc mềm yếu nhất với tớ. Mong rằng chặng đường phía trước của cậu sẽ luôn ngập tràn sự dịu dàng, được yêu thương thật nhiều và chúng ta sẽ là những  người bạn tốt của nhau."
+      "Vậy là lại tới 05/12, người bạn khờ của tớ lại thêm một tuổi mới rồi.",
+      "Ngoài mặt cậu lúc nào cũng tỏ ra mình ổn, nhưng tớ biết bên trong cậu vẫn hay suy nghĩ, dễ chạnh lòng và đôi khi còn hơi trẻ con nữa. Tuổi mới rồi, đừng tự ép mình phải mạnh mẽ suốt như vậy. Lúc nào mệt cứ dừng lại nghỉ, buồn thì cứ khóc cho nhẹ lòng, chẳng cần phải giấu ai đâu.",
+      "Có những ngày thấy mình lạc lõng giữa mọi thứ, nhớ là cậu không hề đi một mình. Khi nào cần người ngồi nghe cậu nói hết chuyện trên đời, hay chỉ cần có ai đó ở cạnh cho đỡ trống trải, cứ nhắn tớ.",
+      "Cảm ơn cậu vì đã tin tớ đủ nhiều để kể ra những lúc cậu yếu lòng nhất. Mong tuổi mới sẽ đối xử với cậu dịu dàng hơn một chút, để cậu luôn được thương thật nhiều, và tụi mình vẫn sẽ giữ được tình bạn này thật lâu."
     ],
-    signOff: "Chúc Mừng Sinh Nhật Nhé!",
-    footerTag: "Hương Thảo • CÂU CHUYỆN VẪN CHƯA DỪNG LẠI ĐÂU."
+    signOff: "Sinh nhật vui vẻ nhé!",
+    footerTag: "Gửi Thảo • CÂU CHUYỆN VẪN CHƯA DỪNG LẠI ĐÂU."
   }
 };

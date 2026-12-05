@@ -470,12 +470,13 @@ window.WORLD_DATA = {
     handwriting: "05/12: Thêm một tuổi mới rồi",
     letterTitle: "Chúc Mừng Sinh Nhật Thảo",
     letterParagraphs: [
-      "Vậy là lại tới 05/12, người bạn khờ của tớ lại thêm một tuổi mới rồi.",
-      "Ngoài mặt cậu lúc nào cũng tỏ ra mình ổn, nhưng tớ biết bên trong cậu vẫn hay suy nghĩ, dễ chạnh lòng và đôi khi còn hơi trẻ con nữa. Tuổi mới rồi, đừng tự ép mình phải mạnh mẽ suốt như vậy. Lúc nào mệt cứ dừng lại nghỉ, buồn thì cứ khóc cho nhẹ lòng, chẳng cần phải giấu ai đâu.",
-      "Có những ngày thấy mình lạc lõng giữa mọi thứ, nhớ là cậu không hề đi một mình. Khi nào cần người ngồi nghe cậu nói hết chuyện trên đời, hay chỉ cần có ai đó ở cạnh cho đỡ trống trải, cứ nhắn tớ.",
-      "Cảm ơn cậu vì đã tin tớ đủ nhiều để kể ra những lúc cậu yếu lòng nhất. Mong tuổi mới sẽ đối xử với cậu dịu dàng hơn một chút, để cậu luôn được thương thật nhiều, và tụi mình vẫn sẽ giữ được tình bạn này thật lâu."
+      "Vậy là lại đến 05/12. Nghĩ mãi cũng chẳng biết nên chúc cậu điều gì cho thật đặc biệt, vì những lời chúc tốt đẹp chắc cậu cũng đã nhận được rất nhiều rồi.",
+      "Thật ra, tớ biết cậu không phải lúc nào cũng ổn như những gì cậu thể hiện ra bên ngoài. Cậu hay suy nghĩ nhiều, đôi khi dễ chạnh lòng, có những chuyện chẳng đáng để bận tâm nhưng vẫn giữ trong lòng rất lâu. Tớ chỉ mong bước sang tuổi mới, cậu sẽ học được cách nhẹ nhàng hơn với chính mình. Không cần lúc nào cũng tỏ ra mạnh mẽ, cũng chẳng cần phải cố gắng làm hài lòng tất cả mọi người. Mệt thì nghỉ, buồn thì cứ buồn, có những chuyện không nhất thiết phải tự mình gồng gánh.",
+      "Tớ cũng mong cậu sẽ không cảm thấy mình phải đối mặt với mọi thứ một mình. Nếu có chuyện gì muốn kể, dù vui hay buồn, dù là chuyện lớn lao hay chỉ là vài điều vụn vặt trong ngày, tớ vẫn luôn sẵn lòng lắng nghe. Đôi khi chẳng cần phải tìm cách giải quyết mọi thứ, chỉ cần có một người để chia sẻ cũng đã là điều tốt rồi.",
+      "Cảm ơn cậu vì đã tin tưởng và cho tớ cơ hội được biết cả những khía cạnh mà không phải ai cũng nhìn thấy ở cậu. Mong rằng tuổi mới sẽ mang đến cho cậu nhiều niềm vui, những người thật lòng và những ngày bình yên hơn. Mong cậu luôn có đủ can đảm để làm điều mình muốn, đủ kiên nhẫn để đi qua những ngày không như ý và quan trọng nhất là luôn cảm thấy vui vẻ với cuộc sống của mình.",
+      "Chúc mừng sinh nhật cậu. Hy vọng sau này, dù mỗi đứa có bận rộn với cuộc sống riêng đến đâu, nhóm mình vẫn sẽ có mặt trong những câu chuyện của nhau, vẫn có thể thoải mái đi chơi với nhau."
     ],
     signOff: "Sinh nhật vui vẻ nhé!",
-    footerTag: "Gửi Thảo • CÂU CHUYỆN VẪN CHƯA DỪNG LẠI ĐÂU."
+    footerTag: "Gửi Thảo."
   }
 };

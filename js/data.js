@@ -51,12 +51,12 @@ function createPastelPhotoSVG(bg1, bg2, icon, title, subtitle) {
 
 window.WORLD_DATA = {
   // --------------------------------------------------------------------------
-  // 1. THÔNG TIN CHUNG (CUNG NHÂN MÃ ♐ - 05/12)
+  // 1. THÔNG TIN CHUNG
   // --------------------------------------------------------------------------
   meta: {
-    siteTitle: "Thế Giới Nhỏ Của Riêng Cậu",
+    siteTitle: "QUÀ TẶNG NHỎ NHƯNG TẤM LÒNG LỚN",
     subtitle: "05.12 • Ngày đặc biệt dành cho cậu",
-    tagline: "Thế giới nhỏ dành riêng cho cô nàng mít ướt 05/12.",
+    tagline: "Món quà nhỏ dành riêng cho người bạn khờ 05/12.",
     birthdayDate: "05/12",
     zodiacName: "Cung Nhân Mã",
     recipientName: "Cậu",
@@ -76,11 +76,11 @@ window.WORLD_DATA = {
   // 2. CHƯƠNG 01 — KHỞI ĐẦU (MỞ PHONG BÌ BẰNG Ổ KHÓA 0512)
   // --------------------------------------------------------------------------
   chapter1: {
-    badge: "05 . 12 • Ngày của riêng cậu",
-    title: "Thế Giới Nhỏ Của Riêng Cậu",
-    handwriting: "Viết riêng cho ngày 05/12 của cậu",
+    badge: "05 . 12 • Ngày của riêng Thảo",
+    title: "Món Quà Nhỏ Tặng Cậu",
+    handwriting: "Viết riêng cho ngày sinh nhật của cậu",
     greetingLines: [
-      "Hôm nay là sinh nhật cậu rồi, tớ có làm một góc nhỏ này cho cậu.",
+      "Hôm nay là sinh nhật cậu rồi, tớ có làm một món quà nhỏ này cho cậu.",
       "Chẳng có gì lớn lao đâu, chỉ là vài kỷ niệm tụi mình từng có với nhau, gói gọn lại ở đây."
     ],
     sealText: "05•12",
@@ -477,6 +477,6 @@ window.WORLD_DATA = {
       "Chúc mừng sinh nhật cậu. Hy vọng sau này, dù mỗi đứa có bận rộn với cuộc sống riêng đến đâu, nhóm mình vẫn sẽ có mặt trong những câu chuyện của nhau, vẫn có thể thoải mái đi chơi với nhau."
     ],
     signOff: "Sinh nhật vui vẻ nhé!",
-    footerTag: "Gửi Thảo."
+    footerTag: "Từ TML!"
   }
 };
